@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lista Encadeada de Cidades</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e8f0 100%);
+            color: #4a5568;
+            line-height: 1.6;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            margin: 20px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            margin-bottom: 15px;
+            font-size: 2.5rem;
+            font-weight: 700;
+        }
+        
+        .description {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #718096;
+            font-size: 1.1rem;
+        }
+        
+        .menu {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .panel {
+            background-color: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.04);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .panel h2 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #4299e1;
+            font-size: 1.4rem;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #4a5568;
+        }
+        
+        input[type="text"] {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: all 0.3s;
+            background-color: white;
+        }
+        
+        input[type="text"]:focus {
+            border-color: #4299e1;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.2);
+        }
+        
+        button {
+            background-color: #4299e1;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: all 0.3s;
+            width: 100%;
+            margin-top: 5px;
+        }
+        
+        button:hover {
+            background-color: #3182ce;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-remove {
+            background-color: #f56565;
+        }
+        
+        .btn-remove:hover {
+            background-color: #e53e3e;
+        }
+        
+        .btn-show {
+            background-color: #48bb78;
+        }
+        
+        .btn-show:hover {
+            background-color: #38a169;
+        }
+        
+        .message {
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+            display: none;
+        }
+        
+        .success {
+            background-color: #f0fff4;
+            color: #2f855a;
+            border: 1px solid #c6f6d5;
+            display: block;
+        }
+        
+        .error {
+            background-color: #fff5f5;
+            color: #c53030;
+            border: 1px solid #fed7d7;
+            display: block;
+        }
+        
+        .cidades-container {
+            background-color: #f8fafc;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 20px;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .cidades-container h2 {
+            color: #2d3748;
+            margin-bottom: 15px;
+            text-align: center;
+            font-size: 1.5rem;
+        }
+        
+        .cidades-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .cidade-item {
+            padding: 15px;
+            background: linear-gradient(90deg, white 0%, #f7fafc 100%);
+            border-radius: 8px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.04);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            animation: fadeIn 0.5s ease-in-out;
+            border: 1px solid #e2e8f0;
+        }
+        
+        .cidade-text {
+            display: flex;
+            align-items: center;
+            font-size: 18px;
+            font-weight: 500;
+            color: #2d3748;
+        }
+        
+        .cidade-text::before {
+            content: "📍";
+            margin-right: 10px;
+            font-size: 20px;
+        }
+        
+        .cidade-remove {
+            background-color: #f56565;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background-color 0.3s;
+        }
+        
+        .cidade-remove:hover {
+            background-color: #e53e3e;
+        }
+        
+        .empty-list {
+            text-align: center;
+            color: #a0aec0;
+            font-style: italic;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            border: 2px dashed #e2e8f0;
+        }
+        
+        .list-visualization {
+            margin-top: 30px;
+            background: linear-gradient(135deg, #4299e1 0%, #3182ce 100%);
+            border-radius: 12px;
+            padding: 20px;
+            color: white;
+        }
+        
+        .list-visualization h2 {
+            text-align: center;
+            margin-bottom: 20px;
+            color: white;
+            font-size: 1.5rem;
+        }
+        
+        .linked-list {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            padding: 20px;
+            gap: 10px;
+        }
+        
+        .list-header {
+            display: flex;
+            align-items: center;
+            margin-right: 15px;
+            font-weight: bold;
+            background-color: rgba(255, 255, 255, 0.15);
+            padding: 10px 15px;
+            border-radius: 8px;
+        }
+        
+        .node {
+            display: flex;
+            align-items: center;
+            margin: 0 5px;
+        }
+        
+        .node-value {
+            padding: 12px 20px;
+            background-color: white;
+            color: #2d3748;
+            border-radius: 8px;
+            font-weight: 600;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            min-width: 100px;
+            text-align: center;
+        }
+        
+        .node-pointer {
+            margin: 0 15px;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+        }
+        
+        .null-node {
+            padding: 12px 20px;
+            background-color: rgba(255, 255, 255, 0.2);
+            color: white;
+            border-radius: 8px;
+            font-weight: 600;
+            font-style: italic;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @media (max-width: 768px) {
+            .menu {
+                grid-template-columns: 1fr;
+            }
+            
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .linked-list {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .node {
+                margin: 10px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Lista Encadeada de Cidades</h1>
+        <p class="description">Insira, remova e visualize cidades em uma lista encadeada</p>
+        
+        <div id="message" class="message"></div>
+        
+        <div class="menu">
+            <div class="panel">
+                <h2>Inserir Cidade</h2>
+                <div class="form-group">
+                    <label for="cidade">Nome da Cidade:</label>
+                    <input type="text" id="cidade" placeholder="Ex: São Paulo">
+                </div>
+                <button id="btnInserirInicio">Inserir no Início</button>
+                <button id="btnInserirFinal">Inserir no Final</button>
+            </div>
+            
+            <div class="panel">
+                <h2>Remover Cidade</h2>
+                <div class="form-group">
+                    <label for="cidadeRemover">Nome da Cidade:</label>
+                    <input type="text" id="cidadeRemover" placeholder="Ex: Rio de Janeiro">
+                </div>
+                <button id="btnRemover" class="btn-remove">Remover Cidade</button>
+                
+                <h2 style="margin-top: 20px;">Visualização</h2>
+                <button id="btnExibir" class="btn-show">Exibir Lista Completa</button>
+            </div>
+        </div>
+        
+        <div class="cidades-container">
+            <h2>Lista de Cidades</h2>
+            <div id="cidadesList" class="cidades-list">
+                <div class="empty-list">A lista está vazia. Adicione algumas cidades!</div>
+            </div>
+        </div>
+        
+        <div class="list-visualization">
+            <h2>Visualização da Lista Encadeada</h2>
+            <div id="linkedList" class="linked-list">
+                <div class="list-header">head</div>
+                <div class="node-pointer">→</div>
+                <div class="null-node">null</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Implementação da lista encadeada em JavaScript
+        class No {
+            constructor(cidade) {
+                this.cidade = cidade;
+                this.proximo = null;
+            }
+        }
+
+        class ListaEncadeadaCidades {
+            constructor() {
+                this.cabeca = null;
+                this.atualizarVisualizacao();
+            }
+            
+            inserirInicio(cidade) {
+                const novoNo = new No(cidade);
+                novoNo.proximo = this.cabeca;
+                this.cabeca = novoNo;
+                this.mostrarMensagem(`Cidade '${cidade}' inserida no início.`, 'success');
+                this.atualizarVisualizacao();
+            }
+            
+            inserirFinal(cidade) {
+                const novoNo = new No(cidade);
+                
+                if (!this.cabeca) {
+                    this.cabeca = novoNo;
+                } else {
+                    let atual = this.cabeca;
+                    while (atual.proximo) {
+                        atual = atual.proximo;
+                    }
+                    atual.proximo = novoNo;
+                }
+                
+                this.mostrarMensagem(`Cidade '${cidade}' inserida no final.`, 'success');
+                this.atualizarVisualizacao();
+            }
+            
+            remover(cidade) {
+                if (!this.cabeca) {
+                    this.mostrarMensagem("Lista vazia. Nenhuma cidade para remover.", 'error');
+                    return false;
+                }
+                
+                // Caso especial: remoção do primeiro elemento
+                if (this.cabeca.cidade === cidade) {
+                    this.cabeca = this.cabeca.proximo;
+                    this.mostrarMensagem(`Cidade '${cidade}' removida.`, 'success');
+                    this.atualizarVisualizacao();
+                    return true;
+                }
+                
+                // Busca pela cidade a ser removida
+                let anterior = this.cabeca;
+                let atual = this.cabeca.proximo;
+                
+                while (atual) {
+                    if (atual.cidade === cidade) {
+                        anterior.proximo = atual.proximo;
+                        this.mostrarMensagem(`Cidade '${cidade}' removida.`, 'success');
+                        this.atualizarVisualizacao();
+                        return true;
+                    }
+                    anterior = atual;
+                    atual = atual.proximo;
+                }
+                
+                this.mostrarMensagem(`Cidade '${cidade}' não encontrada na lista.`, 'error');
+                return false;
+            }
+            
+            exibir() {
+                const cidades = [];
+                let atual = this.cabeca;
+                
+                while (atual) {
+                    cidades.push(atual.cidade);
+                    atual = atual.proximo;
+                }
+                
+                return cidades;
+            }
+            
+            mostrarMensagem(mensagem, tipo) {
+                const messageEl = document.getElementById('message');
+                messageEl.textContent = mensagem;
+                messageEl.className = 'message ' + tipo;
+                
+                // Auto-esconder a mensagem após 3 segundos
+                setTimeout(() => {
+                    messageEl.style.display = 'none';
+                }, 3000);
+            }
+            
+            atualizarVisualizacao() {
+                const cidades = this.exibir();
+                const cidadesListEl = document.getElementById('cidadesList');
+                const linkedListEl = document.getElementById('linkedList');
+                
+                // Atualizar a lista de cidades
+                if (cidades.length === 0) {
+                    cidadesListEl.innerHTML = '<div class="empty-list">A lista está vazia. Adicione algumas cidades!</div>';
+                } else {
+                    cidadesListEl.innerHTML = '';
+                    cidades.forEach(cidade => {
+                        const cidadeEl = document.createElement('div');
+                        cidadeEl.className = 'cidade-item';
+                        cidadeEl.innerHTML = `
+                            <div class="cidade-text">${cidade}</div>
+                            <button class="cidade-remove" data-cidade="${cidade}">Remover</button>
+                        `;
+                        cidadesListEl.appendChild(cidadeEl);
+                    });
+                    
+                    // Adicionar event listeners para os botões de remover
+                    document.querySelectorAll('.cidade-remove').forEach(btn => {
+                        btn.addEventListener('click', (e) => {
+                            const cidade = e.target.getAttribute('data-cidade');
+                            this.remover(cidade);
+                        });
+                    });
+                }
+                
+                // Atualizar a visualização da lista encadeada
+                linkedListEl.innerHTML = '';
+                
+                // Adicionar o cabeçalho "head"
+                const listHeader = document.createElement('div');
+                listHeader.className = 'list-header';
+                listHeader.textContent = 'head';
+                linkedListEl.appendChild(listHeader);
+                
+                if (cidades.length === 0) {
+                    const pointer = document.createElement('div');
+                    pointer.className = 'node-pointer';
+                    pointer.textContent = '→';
+                    linkedListEl.appendChild(pointer);
+                    
+                    const nullNode = document.createElement('div');
+                    nullNode.className = 'null-node';
+                    nullNode.textContent = 'null';
+                    linkedListEl.appendChild(nullNode);
+                } else {
+                    // Adicionar nós para cada cidade
+                    cidades.forEach((cidade, index) => {
+                        const pointer = document.createElement('div');
+                        pointer.className = 'node-pointer';
+                        pointer.textContent = '→';
+                        linkedListEl.appendChild(pointer);
+                        
+                        const node = document.createElement('div');
+                        node.className = 'node-value';
+                        node.textContent = cidade;
+                        linkedListEl.appendChild(node);
+                    });
+                    
+                    // Adicionar o ponteiro final e null
+                    const finalPointer = document.createElement('div');
+                    finalPointer.className = 'node-pointer';
+                    finalPointer.textContent = '→';
+                    linkedListEl.appendChild(finalPointer);
+                    
+                    const nullNode = document.createElement('div');
+                    nullNode.className = 'null-node';
+                    nullNode.textContent = 'null';
+                    linkedListEl.appendChild(nullNode);
+                }
+            }
+        }
+
+        // Inicializar a lista encadeada
+        const listaCidades = new ListaEncadeadaCidades();
+
+        // Adicionar event listeners para os botões
+        document.getElementById('btnInserirInicio').addEventListener('click', () => {
+            const cidade = document.getElementById('cidade').value.trim();
+            if (cidade) {
+                listaCidades.inserirInicio(cidade);
+                document.getElementById('cidade').value = '';
+            } else {
+                listaCidades.mostrarMensagem("Nome da cidade não pode ser vazio!", 'error');
+            }
+        });
+
+        document.getElementById('btnInserirFinal').addEventListener('click', () => {
+            const cidade = document.getElementById('cidade').value.trim();
+            if (cidade) {
+                listaCidades.inserirFinal(cidade);
+                document.getElementById('cidade').value = '';
+            } else {
+                listaCidades.mostrarMensagem("Nome da cidade não pode ser vazio!", 'error');
+            }
+        });
+
+        document.getElementById('btnRemover').addEventListener('click', () => {
+            const cidade = document.getElementById('cidadeRemover').value.trim();
+            if (cidade) {
+                listaCidades.remover(cidade);
+                document.getElementById('cidadeRemover').value = '';
+            } else {
+                listaCidades.mostrarMensagem("Nome da cidade não pode ser vazio!", 'error');
+            }
+        });
+
+        document.getElementById('btnExibir').addEventListener('click', () => {
+            listaCidades.atualizarVisualizacao();
+            listaCidades.mostrarMensagem("Lista exibida com sucesso!", 'success');
+        });
+
+        // Adicionar alguns exemplos iniciais
+        setTimeout(() => {
+            listaCidades.inserirFinal("São Paulo");
+            listaCidades.inserirFinal("Rio de Janeiro");
+            listaCidades.inserirInicio("Brasília");
+        }, 1000);
+    </script>
+</body>
+</html>
